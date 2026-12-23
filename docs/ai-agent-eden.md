@@ -90,6 +90,9 @@ leave the box. The line at the bottom confirms each save.
         - **Server address** for a local server, e.g. `http://gpu-box:11434` (the
           server's root). It must offer OpenAI's `/v1/chat/completions`, as Ollama,
           LM Studio and most local runners do.
+        - **API key (only if the server asks for one)**, under the address, for a local
+          server set up to need one, such as vLLM, llama.cpp or a proxy in front of
+          Ollama. Ollama itself doesn't ask for one, so leave it blank there.
     - **Model** — chosen from the service's own list: the models your Claude or
       OpenAI key can use, newest first (OpenAI's list leaves out models that aren't
       for conversation), or the models on your local server. Click **↺** to ask again.

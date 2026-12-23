@@ -96,7 +96,7 @@ nav:
           - Overview: tools/overview.md
           - Worklist: tools/worklist.md
           - Characters: tools/characters.md
-          - Client Layouts (Windows): tools/client-layouts.md
+          - Client Layouts (Windows, Linux): tools/client-layouts.md
       - Assets:
           - Assets: tools/assets.md
           - Item Browser: tools/item-browser.md

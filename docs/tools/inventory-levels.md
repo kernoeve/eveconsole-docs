@@ -33,6 +33,8 @@ Prices and volumes are abbreviated, and a zero in a source or total column is le
 - the **%** cell shows the items' average cover, each item counting once, and how many are short: *6 short*. Hover it for the short items, worst first, each with its target, what's available and a bar;
 - hover a group's name for its full scope and sources, which a narrow column cuts off.
 
+Each group and collection line also has a **Shopping List** button. It copies what's short there, each item with how many more reach its target, ready to paste into the game's multibuy. A collection adds its groups' shortfalls together, one line an item. Blueprints are left out.
+
 The toolbar carries **+ Add Group**, **+ Collection**, **Import Collection** (reads a collection from a file — always as a new collection, never merged into an existing one), and **Refresh** buttons, plus a status line.
 
 ## Using it

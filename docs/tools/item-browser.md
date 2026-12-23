@@ -46,7 +46,7 @@ Below the header are detail tabs:
 - **LP Store** — only shown when a loyalty-point store offers the item. One row per offer: Corporation, Qty, LP Cost, ISK Cost, Your LP, LP Est. Value, Required Items and AK. For whole-store comparisons, use [LP Market Values](lp-market-values.md).
 - **Market Orders** — live buy and sell orders for the item from a selected market source. Sell orders show Qty, Price, Location, and Expires; buy orders additionally show Range and Min Qty. Sell orders are sorted cheapest-first, buy orders highest-first.
 - **Price History** — only shown when at least one price-history region is configured. Pick a region and a period (All Time, 30, 90, or 365 days). A **Chart** sub-tab plots average / high / low price and trade volume; a **Grid** sub-tab lists Date, Volume, Avg Price, High, Low, and Orders per day.
-- **Derived History** — a chart of the item's recorded daily **Market**, **Build**, and **Contract** value snapshots, filterable by period. These snapshots are captured automatically as prices refresh.
+- **Derived History** — a chart of the item's recorded daily **Market**, **Build**, and **Contract** value snapshots, filterable by period. From 0.9.20 it also has an **Acquisition** line, what you paid per unit (see [Net Worth and what you paid](../configuring-markets.md#net-worth-and-what-you-paid)). These snapshots are captured automatically as prices refresh.
 
 ### Assets tab
 

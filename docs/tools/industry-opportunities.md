@@ -21,7 +21,8 @@ These apply to both tabs, and take effect at the next **Refresh**:
 - **Min Margin %** — only items whose **Margin** is at least this. `15` and `15%` both mean fifteen percent.
 - **Min Margin % 30d** — only items whose **Margin 30d** is at least this. An item that didn't sell in the last 30 days has no such margin, so it's left out while this is set.
 - **Skip Non BPO traceable Items** — keeps only items whose blueprint is a buyable BPO, or is invented from one (e.g. T2 from a T1 BPO). Excludes faction/limited-run BPC items with no obtainable BPO, storyline, officer and deadspace items, and "Limited Time" event items whose blueprint can no longer be bought. On by default.
-- **Only blueprints I own** — only items whose own manufacturing or reaction blueprint, an original or a copy, is held by one of your characters or a corporation marked personal: what you can start without buying a print first. An original you would have to invent from doesn't count. Off by default.
+- **Only blueprints I own** — only items whose own manufacturing or reaction blueprint, an original or a copy, is held by one of your characters or a corporation marked personal: what you can start without buying a print first. An original you would have to invent from doesn't count, unless the next box is ticked. Off by default.
+- **Include what I can invent** — with **Only blueprints I own**: a T1 blueprint you hold, original or copy, also brings in the T2 items invented from it. Their figures include the invention cost. Off by default.
 
 The footer summarises the result count and the pricing market, and notes how many rows were priced from 30-day history.
 

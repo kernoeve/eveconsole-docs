@@ -99,7 +99,7 @@ Tick **Show who is talking, always on top** on **Settings ▸ Mumble ▸ Setting
 
 Names light up as people talk: in one colour for talking in their channel, another for talking through a channel target, and a third for someone talking to you alone.
 
-On a [Client Layouts](tools/client-layouts.md#panel-controls) panel (Windows only), a **Mumble** control shows one server the same way, with a power button to connect or disconnect.
+On a [Client Layouts](tools/client-layouts.md#panel-controls) panel (Windows and Linux), a **Mumble** control shows one server the same way, with a power button to connect or disconnect.
 
 ## The channel tree
 
@@ -177,6 +177,8 @@ While someone who is a priority speaker talks, everyone else is turned down by 1
 
 **System default** follows your system's own choice of device.
 
+On Linux with **PipeWire** or **PulseAudio**, the lists show the sound server's devices by name, and opening one shares it: Mumble, [speech input](ai-agent-eden.md#speech-input-optional), the game and other voice programs can use the same microphone at once. A device you chose in an older version moves to the same card's entry. This needs the `pactl` tool; without it or a sound server, the sound cards themselves are listed, and only one program can use each at a time.
+
 ### An unplugged headset
 
 If your headset is unplugged, voice moves to whatever device the system now uses, and the microphone keeps working.
@@ -186,7 +188,7 @@ If your headset is unplugged, voice moves to whatever device the system now uses
 
 ## Platform limits
 
-- **Global keys on Linux** need an X11 session. Under Wayland they may not work. Mouse buttons can't be used as keys there.
+- **Global keys on Linux** go through X11. In a Wayland session they work through XWayland, which EVE under Proton uses too, but may not be heard while a program running natively on Wayland has the keyboard. Mouse buttons can't be used as keys there.
 - **Global keys on macOS** need no Accessibility permission. Only keys a Mac keyboard has can be used: no mouse buttons, and no Shift, Ctrl, Alt or similar keys on their own.
 - **On Linux and macOS** the system hands a key to EVE Console alone while it's set, so other programs don't see it. Pick a key you don't type with.
 - **The microphone on macOS** — macOS asks once, the first time it opens. If you said no, turn it back on under **System Settings ▸ Privacy & Security ▸ Microphone**.

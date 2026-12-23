@@ -37,6 +37,11 @@ sudo dnf install vlc
 sudo pacman -S vlc
 ```
 
+## Client Layouts and voice
+
+- **[Client Layouts](tools/client-layouts.md)** share each monitor between EVE clients under Wine or Proton and EVE Console panels, from 0.9.20. See [On Linux](tools/client-layouts.md#on-linux) for the desktops it has been tried on and what differs from Windows.
+- **Microphones and speakers** are shared with the game and other programs when your desktop runs PipeWire or PulseAudio, which most do. See [Sound settings](mumble.md#sound-settings) on the Mumble page.
+
 ## Where data lives
 
 Your data and configuration live under your home directory:

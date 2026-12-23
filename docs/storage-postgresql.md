@@ -63,9 +63,27 @@ The connection password isn't kept readable in `config.json`. Where it goes depe
 
 Kept any of these ways it's per-user, so a copied `config.json` doesn't carry a usable password, and you type it once on the new machine.
 
+### When the password can't be read
+
+If the saved password can't be read at start, EVE Console says why and asks for it: no keyring is running in this session, the keyring is locked or refused, or the password was saved by another account or on another computer.
+
+- **Try again** asks the keyring once more, after you've started or unlocked it.
+- **Use this password** connects with the one you type and saves it.
+- **Quit** closes the app and changes nothing.
+
 !!! note "Headless workers can't read the keyring"
 
     Because a saved password in a keyring or Keychain lives behind a login session, a [background worker](background-processing.md) running as a service has no way to read it. For those, supply the connection string through an environment variable instead — see [Background processing](background-processing.md) and [Running on Linux](running-on-linux.md).
+
+## Keeping a shared database fast
+
+From 0.9.20, the client doing the [background work](background-processing.md) looks after a PostgreSQL server's own cleanup. Every ten minutes it checks that nothing is holding that cleanup back, and gives the space back from a table that has filled up with old rows: one at least 80 % empty, with 256 MB or more to win back. It does one table at a time and there's nothing to set.
+
+A database that grew for months can shrink a lot on the first day. While a table is being compacted, anything reading it waits, for seconds or up to a few minutes on a large one, and the server needs free disk space for a second copy of what the table really holds.
+
+A session that has held cleanup back for more than 30 minutes is named in the [Error Log](tools/error-log.md) with its address. If it isn't EVE Console's, close it yourself.
+
+Versions before 0.9.20 could hold cleanup back while they waited for their turn at the background work. The new version stops them doing it, but update every computer all the same.
 
 ## Backups
 

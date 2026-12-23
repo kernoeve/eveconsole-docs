@@ -124,6 +124,46 @@ app turns sources into the single price it needs:
 
 These save as you change them, and a short line beside them confirms it.
 
+### Contract prices
+
+An item with no market price is valued at its contract price when there is one. These
+settings, in the same panel, decide when that price can be trusted:
+
+- **Contract average period** (30 days by default) — the average and the contract count
+  below are both taken over this many days. A change applies from the next contract
+  price update, which runs every 30 minutes.
+- **Use the contract average when the lowest contract is more than N % above it** (on,
+  50 %) — keeps one overpriced contract from setting an item's value. Off, the lowest
+  contract counts as listed.
+- **Only count an item's contract price after N different contracts in that period**
+  (on, 3) — a single listing is its own average, so only this catches it. It applies to
+  blueprint copies too. An item with too few contracts falls back to its build cost plus
+  the missing-price markup, or to no value.
+- **Don't use contract prices in place of market prices** (off) — values such items at
+  build cost, or not at all. Contract prices are still worked out and kept in the price
+  history, so turning this off again loses nothing. Blueprint copies keep their contract
+  prices, having no market price to replace.
+
+!!! note "Values may change after updating to 0.9.20"
+
+    Earlier versions counted an item's contract price from its first contract. An item
+    seen on only one or two contracts in the last 30 days is no longer valued at them.
+    Untick the minimum, or set it to 1, to get the old behaviour back.
+
+### Net Worth and what you paid
+
+- **Net Worth: value items at no more than build cost + N %** (on, 50 %) — an item that
+  can be built counts in [Net Worth](tools/net-worth.md) at no more than this, whatever
+  its market or contract price. Every other screen still shows the market value, and
+  items without a build cost keep theirs.
+- **Acquisition cost period** (30 days) — how far back to look for **what you paid** per
+  unit: your market buys and single-item contracts, total ISK over total units. Ore, ice
+  and compressed gas you bought also count toward what they refine into, their price split
+  between the outputs by market value. Purchases between your own characters and
+  corporations don't count. It's recorded daily on the Item Browser's
+  [Derived History](tools/item-browser.md) chart, and the
+  [Production Calculator](tools/production-calculator.md) can price materials at it.
+
 ## Build costs
 
 EVE Console stores a build cost for every manufacturable item, worked out from your
@@ -136,6 +176,19 @@ and with them every price set from build cost, such as a sale posting's. **Defau
 (the default) follows the park marked default in Indy Parks, and a chosen park that is
 deleted goes back to it. The Worklist and the calculators keep their own park.
 
+**Hauling cost**, below it, is a flat rate in **ISK per m³** for getting materials to where
+you build. It's 0 to start, which adds nothing. With a rate set, every bought material
+costs its price plus its packed volume times the rate, in the stored build costs and in
+the Production Calculator alike, and changing it recalculates the stored costs.
+
+- It's added once per material, whatever the price came from, and to the datacores,
+  decryptors and relics an invented copy uses up.
+- Components you build add none of their own, since their materials already carry it.
+- Pinned build costs, blueprint copies and materials with no price are left as they are,
+  and so is everything a finished product sells for.
+- The [Worklist's long haul cost](tools/worklist.md#buying-as-ore-ice-or-compressed-gas)
+  is a separate setting.
+
 To force an update, for example after changing pricing, your industry park or the
 **Indy park** above, open **Settings ▸ Industry** and click **Recalculate Build Costs**
 under **Build Costs**. The line beside the button reports progress.
@@ -147,6 +200,20 @@ genuinely can't be costed. When it's on, a component whose market value is at or
 that share of its build cost is bought instead of built. It's off by default because
 component markets move a lot, and a few cheap units don't guarantee the quantity you
 need at that price. The option saves as you change it.
+
+## Price overrides
+
+When you know better than the market, pin the figure yourself. Open **Price Overrides**
+from the left sidebar under **Industry**, click **+ Add Type**, and fill in any of
+**Build Cost**, **Market Value** and **Contract Value** (per run for a blueprint copy).
+A value you set replaces the computed one wherever it's used; a cell left blank stays
+computed. Click **Save & Recalculate** when you're done.
+
+In Net Worth, a **Market Value** set here is used as it is, above the build-cost limit
+or not, and 0 counts the item at nothing.
+
+The search finds published items, and unpublished ones you hold or have seen on
+contracts, such as SKINR reward crates.
 
 ## Price history
 

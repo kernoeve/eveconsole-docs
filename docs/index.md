@@ -45,7 +45,7 @@ EVE Console is organized into tools you open from the left sidebar, grouped as b
 - **[Overview](tools/overview.md)** — the landing dashboard: at-a-glance alerts, recent notifications and killmails, and a customizable grid of summary panels.
 - **[Worklist](tools/worklist.md)** — one always-current list of what to do next across all your characters, rebuilt on each refresh from up to fourteen sources (industry jobs, completed jobs, purchases, logistics, transfers, corp projects, corp structures, skills, Planetary Industry and more).
 - **[Characters](tools/characters.md)** — an in-app character sheet (skills, attributes, and info) for your authorized characters, handy when you'd rather not log the character into the game.
-- **[Client Layouts](tools/client-layouts.md)** (Windows) — share each monitor between game clients and panels of clocks, Mumble, Intel, a Worklist that follows the client in use and Tool Containers, saved as profiles you switch between. It only ever sets a client's size and position.
+- **[Client Layouts](tools/client-layouts.md)** (Windows and Linux) — share each monitor between game clients and panels of clocks, Mumble, Intel, a Worklist that follows the client in use and Tool Containers, saved as profiles you switch between. It only ever sets a client's size and position.
 
 ### Assets
 
