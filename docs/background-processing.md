@@ -97,7 +97,7 @@ When set, they replace the folders saved in this machine's settings rather than 
 
 ## Version safety
 
-A worker checks its build against the database schema and **exits deliberately** if they don't match — the schema belongs to a different build, and running the wrong one against it could corrupt data. When the database is ahead of the worker, the log line also says whether a release that can open it is out. On Linux the shipped unit restarts `on-failure` but not on this exit, so a clear one-line failure doesn't turn into a restart loop. Keep the worker and your desktop clients on the **same version**.
+A worker checks its build against the database schema and **exits deliberately** if they don't match — the schema belongs to a different build, and running the wrong one against it could corrupt data. When the database is ahead of the worker, the log line also says whether a release that can open it is out. On Linux the shipped unit restarts `on-failure` but not on this exit, so a clear one-line failure doesn't turn into a restart loop. Keep the worker and your desktop clients on the **same version**. When you update, start with whichever one is doing the background work, then the others.
 
 A worker that is newer than the database upgrades it without asking, since a service is updated unattended and has nobody to ask, and writes that it did so to its log. A desktop client asks first; see [Upgrading the database](getting-started.md#upgrading-the-database). So update the worker only when your desktop clients are ready to follow.
 

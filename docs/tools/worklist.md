@@ -69,7 +69,7 @@ A record of **what the work has produced**: every job — finished or still runn
 How the list is built, in sub-tabs:
 
 - **Sources** — which sources are on (see [The sources](#the-sources)).
-- **Market** — where shortfalls are bought, and which character keeps orders at each station.
+- **Market** — where shortfalls are bought, whether minerals, ice products and gas may be bought as ore, ice or compressed gas (see [below](#buying-as-ore-ice-or-compressed-gas)), and which character keeps orders at each station.
 - **Inventory Rules** — when a group from [Inventory Levels](inventory-levels.md) falls below **Trigger below (%)**, what to do about it at which station, and how far to **Fill up to (%)**.
 - **Station Levels** — where each group's stock should live; this raises hauling only (see [Station levels](#station-levels)).
 - **Character Levels** — the corporation that should hold the Worklist's items, and what each character keeps of a group at a station (see [Transfers and character levels](#transfers-and-character-levels)).
@@ -84,7 +84,7 @@ A fill target above 100 % is rounded down, so it never adds more than its percen
 Each source can be switched on or off independently on **Config ▸ Sources** (see [Setting it up](#setting-it-up)). A source that is off is skipped entirely.
 
 - **Industry Jobs** — jobs to start.
-- **Completed Jobs** — one **Deliver** task for all your finished jobs, at the top of the jobs, listing each output with its pilot and station. Delivering frees the slot and puts the output in the hangar, so it comes before starting anything new. A job installed by someone who isn't one of your characters is left out.
+- **Completed Jobs** — one **Deliver** task for each character with finished jobs, at the top of the jobs, listing each output with its station. A corporation's jobs are listed under whoever installed them. Delivering frees the slot and puts the output in the hangar, so it comes before starting anything new. A job installed by someone who isn't one of your characters is left out.
 - **Logistics** — items that need hauling between locations (see [Hauling](#hauling)).
 - **Invention & Copying** — invention and blueprint-copy jobs. Each invention job goes to the character with the best odds for it who has a slot free; copy jobs go to the scientists invention needs least, so the best inventors keep their slots for the attempts.
 - **Material Purchases** — inputs to buy for planned builds, plus the datacores and decryptors the planned invention jobs need. Like any material, these are netted against stock anywhere in the industry scope (that's a haul, not a buy), open buy orders, output on its way, and what started jobs have already taken. The row says what they're for — for example *For Hawk Blueprint (3 run(s)) and Harpy Blueprint (3 run(s)) and 2 more: need 120; 16 on hand in Jita — short 104.*
@@ -99,6 +99,20 @@ Each source can be switched on or off independently on **Config ▸ Sources** (s
 - **Corp structures** — fuel to bring, a Metenox moon bay to empty, a fit to put right and ammo or fighters to top up (see [Worklist tasks](corp-structures.md#worklist-tasks) on the Corp Structures page).
 
 The same tab also has **Customer orders**: plan the pending orders from the [Order Tracker](order-tracker.md), netted against what is already built or in production. It isn't a source of its own — it adds demand that the industry and material-purchase sources plan for.
+
+### Buying as ore, ice or compressed gas
+
+Minerals, ice products and gas are bulky, and often cheaper to bring in as the ore, ice or compressed gas they come from. When **Material Purchases** finds you short of them, it can suggest buying that instead. Every shortfall is weighed together, so an ore that gives several things you need counts for each of them.
+
+A suggested purchase says which builds it's for and what they're short of, what it gives and at what yield, what's left over, and how the cost compares with buying the materials themselves. It assumes 90.63 % refining, and 95 % for decompressing gas.
+
+Set it up on **Config ▸ Market**:
+
+- **Buy minerals, ice products and gas as ore, ice or compressed gas when that is cheaper** — on by default. Off, everything is bought as it is.
+- **Long haul cost from here** (ISK per m³) — what moving goods from the buying station costs you.
+    - **Left blank**, compressed ore, ice and gas are always bought, since on a long haul they nearly always win. A material is bought as it is only when nothing compressed gives it.
+    - **With a figure**, compressed, uncompressed and the material itself are compared with hauling included. **0** compares on price alone. Buying ore, ice or compressed gas has to come out at least 2 % cheaper, so the list doesn't flip back and forth.
+- **Leftover output counts at N % of its value** (50 % by default) — how much the rest of what an ore gives is worth to you, at the highest buy order. At 0, an ore that is mostly what you need wins. What nobody is buying, or you already have more of than the plan uses, counts for nothing.
 
 ### Every rule and order gets a task
 
@@ -391,6 +405,7 @@ Because the Worklist is assembled from other tools' data, a little configuration
 
 - The Worklist reads only your **local database**, so it rebuilds quickly — but it is only as complete as your last ESI sync and your configuration of the feeder tools above.
 - Data covers your **authorized characters** and **personal corporations**.
+- **A skill that finished training counts at once**, even before the character logs in, though ESI goes on reporting the old level until then.
 - Known gap (Beta): the Worklist's five science-related settings run on sensible defaults but do not yet have their own controls in the UI.
 - Known gaps in the reasons a job gives:
     - **starts on arrival** overstates it when cargo stops at a staging station and needs another leg first. It checks that a slot was free when the job was planned, not that there are enough for all of them.

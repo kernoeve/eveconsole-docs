@@ -75,7 +75,7 @@ A Mumble server's chat is different: it's everything said since connecting, in w
 - **Sounds** — each tool has its tick box for a sound, which plays the default alarm sound. Nothing plays while alarms are muted, or for the conversation you're looking at.
 - **The Overview** shows an alert for unread Jabber and Mumble direct messages, and for Jabber rooms that named you. Clicking it opens the conversation or room. IRC isn't counted there.
 
-On a [Client Layouts](client-layouts.md#panel-controls) panel (Windows only), **Direct messages** and **Group chat** icons drop down what's new, and a **Group chat room** control shows one room.
+On a [Client Layouts](client-layouts.md#panel-controls) panel (Windows and Linux), **Direct messages** and **Group chat** icons drop down what's new, and a **Group chat room** control shows one room.
 
 ## Chat history
 

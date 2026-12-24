@@ -140,14 +140,14 @@ To add one, choose the kind, type a name in **Name to add…**, choose the mode,
 
 ## The Intel panel control
 
-On Windows, [Client Layouts](client-layouts.md#panel-controls) can put an **Intel** control in a panel beside a game client. It follows the character in that monitor's client and shows live intel around them, one line per system with hostiles, nearest first: how far, the system and region, how many, what they fly, who, the flags, and how long ago. Click a line to open it to the pilots there and the system's reports, kills and camp lines; click a kill line to open the kill.
+On Windows and Linux, [Client Layouts](client-layouts.md#panel-controls) can put an **Intel** control in a panel beside a game client. It follows the character in that monitor's client and shows live intel around them, one line per system with hostiles, nearest first: how far, the system and region, how many, what they fly, who, the flags, and how long ago. Click a line to open it to the pilots there and the system's reports, kills and camp lines; click a kill line to open the kill.
 
 - **Shows as** — the live list, or one line with the nearest threat and how many more, the list dropping down when clicked. The one line sits on the panel with no box of its own, outlined in red while the news is fresh; hover the system for its region.
 - **Looks out to** — 3, 5, 10, 15 or 20 jumps (10 to start), through stargates and open Thera or Turnur holes. Jump bridges aren't counted.
 
 Both are set in the layout editor. The control shows threats only: blue and light blue are left out, and at most 50 lines show. Fresh news within five jumps lights its line up; that is a look only, and the sound is the alarms' job. Its buttons paste Local or d-scan (the **Paste** tab, with this character and system chosen) and open the Intel tool. Nothing is ever sent to the game client.
 
-The control is part of Client Layouts, which needs Windows. On Linux and macOS, use the tool itself.
+The control is part of Client Layouts, which runs on Windows and Linux. On macOS, use the tool itself.
 
 ## Alarms
 

@@ -4,8 +4,8 @@ Client Layouts shares each monitor between your game clients and EVE Console pan
 
 Open it from the left sidebar under **General**, after **Characters**.
 
-!!! info "Windows only"
-    Client Layouts needs the game's windows, which only Windows gives the app. On Linux and macOS the sidebar item isn't there, and no panels show. The [tray icon](#keeping-the-app-running-in-the-tray) and [Overview layouts](overview.md#saved-layouts) work everywhere.
+!!! info "Windows and Linux"
+    From 0.9.20, Client Layouts runs on Linux as well as Windows. See [On Linux](#on-linux) for what differs there. It isn't available on macOS yet: the sidebar item isn't there, and no panels show. The [tray icon](#keeping-the-app-running-in-the-tray) and [Overview layouts](overview.md#saved-layouts) work everywhere.
 
 !!! warning "Only size and position"
     EVE Console only ever sets a game client's size and position, and raises it when you click a panel or another client on its monitor. It never sends a client input or keystrokes, never gives it focus, never changes its window style, and never reads its memory or its screen. It reads the client's window title, to know who is logged in, and where the window is. Everything you do in the game, you do yourself.
@@ -114,7 +114,7 @@ The [Worklist](worklist.md) for one character, on a panel beside that character'
 - **Shows as** **The list of ready tasks**, or **One line of counts, the list dropping down when clicked**.
 - **The list.** Each kind of task is a heading with its count, in the Worklist's own order, and tasks are sorted by name under it. Click a heading to close it; it stays closed across refreshes and character switches. A task opens to its detail, as in the Worklist, and lines that name an item show its picture.
 - **Hauling.** Loop stops and trips carry **✓ Hauled**, or **✓ Contracted** for a hauling service, first on the line so a long station name never pushes it out of reach. They tick hauls off just as the Worklist does, including the Contracted cargo dialog. See [Ticking hauls off](worklist.md#ticking-hauls-off).
-- **Only that character's tasks.** A task with no one character, such as delivering finished jobs, isn't shown, and a long haul shows only for its lead pilot.
+- **Only that character's tasks**, delivering their finished jobs among them. A task with no one character isn't shown, and a long haul shows only for its lead pilot.
 - The button at the top opens the full Worklist.
 
 If no one is logged in on the monitor, it says so. A character not in EVE Console is named as such.
@@ -163,7 +163,7 @@ Under the monitor, each client position in its layout is listed with its size. A
 1. Type a name in **Character name**. It offers your characters in EVE Console and names seen in client windows; an alt doesn't have to be in the app.
 2. Click **Add**, or press Enter. **×** takes a character out.
 
-A position can hold several characters: they're the group that plays there, one at a time. A character has one position per profile, so adding it to another takes it out of the first. Names match whatever their case.
+A position can hold several characters: they're the group that plays there. When more than one is logged in, their clients stack in that position at the same size, and you switch between them. A character has one position per profile, so adding it to another takes it out of the first. Names match whatever their case.
 
 Switching a monitor to a layout that has no one assigned on it yet carries the last layout's characters over, client 1 to client 1 and so on. Each layout keeps its own groups after that, so switching back finds them as they were.
 
@@ -192,22 +192,22 @@ When placement leaves a client alone, a notice with a warning icon appears next 
 | Notice | What to do |
 | --- | --- |
 | *… isn't in Fixed Window mode, so it was left alone.* | Change the client's window mode to Fixed Window in the game's settings, then Apply. |
-| *…: its position is in use by another logged-in character, so it stayed where it is.* | Log the other character out, or move one of them to another position. |
 | *… is logged in but isn't in any group, and no client position on its monitor is free.* | Add the character to a client position. |
 | *… was moved by hand, so it is left alone until you press Apply.* | Press Apply to put it back. |
 | *… didn't stay where it was placed, so it is left alone until you press Apply.* | Something else moved it straight back. Press Apply to try again. |
+| *… was placed but kept its size of …; its place is …* (Linux) | Set the client to the resolution the notice names in the game's display settings. If none of the game's resolutions fits, make the position larger. See [On Linux](#on-linux). |
 
 ## As clients start and log in
 
 While placement is on, the app looks at the clients' windows a few times a second.
 
-- **Clients already running** when EVE Console starts may be in a fight, so they aren't moved. One sitting exactly in a client position holds it.
+- **Clients already running** when EVE Console starts are put in place with the panels, as **Apply** would. Turning placement on later moves nobody, and neither does taking it over from another copy of EVE Console that closed: press **Apply** when you're ready.
 - **A new client** at its login screen goes to an empty client position on the monitor it opened on.
 - **When it logs in**, it moves to the position that character is in, on whichever monitor that is. If a client still at its login screen is sitting there, it gives way and takes the place the logged-in one came from.
 - **A character in no group** keeps the position it has, or takes a free one, positions no one is set for first.
 - **A client you move or resize yourself** is left alone until you press Apply. So is a minimised one, until it's restored.
 
-Apart from Apply, a client is only ever moved at its login screen and the moment it logs in, never while someone could be flying it. Changing the UI scale places the panels, and the clients beside them, again for the new size, as Apply would.
+Apart from Apply and EVE Console starting, a client is only ever moved at its login screen and the moment it logs in, never while someone could be flying it. Changing the UI scale places the panels, and the clients beside them, again for the new size, as Apply would.
 
 ### Clicking panels and clients
 
@@ -228,6 +228,22 @@ On a monitor set to **Use the full monitor, including where the taskbar is**, th
 
 The app only tells the taskbar which windows to stay behind; nothing is sent to a client.
 
+On Linux this depends on the desktop: see [below](#the-taskbar-on-linux).
+
+## On Linux
+
+Everything on this page works on Linux too, through X11: in an X11 session, or through XWayland in a Wayland one, which is where Proton runs EVE by default. It has been tried with EVE under Proton on **KDE Plasma** and **GNOME** (both on Wayland) and on **Xfce** (X11), on a single monitor. A client that runs natively on Wayland can't be seen, so it's left where it is.
+
+### Sizing a client
+
+Linux window managers hold a Fixed Window client to its own size, so EVE Console resizes it from inside, with a small helper that runs in the same Wine or Proton prefix as the game. The helper comes with the Linux builds, starts by itself and needs nothing installed. It only sets the client's size and position.
+
+Where the helper can't run, the client is still moved into place but keeps its size, and a notice names the largest of the game's resolutions that fits there. Choose that one in the game's display settings.
+
+### The taskbar on Linux
+
+**Use the full monitor, including where the taskbar is** works on **KDE Plasma** and **Xfce**. On other desktops, GNOME included, the setting is turned off with a note, and layouts keep to the space the desktop's own bars leave free.
+
 ## Export, import and templates
 
 **Export** saves the selected layout to a `.json` file, to keep or to share. **Import** adds a layout from a file as a new layout, with *(2)* after its name if the name is taken. Monitors are not changed. Both open in your Downloads folder.
@@ -239,7 +255,7 @@ The app only tells the taskbar which windows to stay behind; nothing is sent to 
 
 - **Blank** — one empty panel, no client.
 - **The templates**, by name. A new layout from one is a copy, under the template's name.
-- **Open templates folder** — the `Layout Templates` folder in the app's data folder (`%LOCALAPPDATA%\EVE Console Data\Layout Templates`, or in the profile's folder when you run a profile).
+- **Open templates folder** — the `Layout Templates` folder in the app's data folder (`%LOCALAPPDATA%\EVE Console Data\Layout Templates` on Windows, `~/.local/share/EveConsole/Layout Templates` on Linux, or in the profile's folder when you run a profile).
 
 Nine templates come with the app: **Plain Vanilla**, **One Client - Standard**, **One Client - Minimal**, **Two Clients - Horizontal**, **Two Clients - Horizontal - Minimal**, **Two Clients - Vertical**, **Two Clients - Vertical - Minimal**, **Four Clients** and **Four Clients - Minimal**. They carry no Mumble server or chat room.
 

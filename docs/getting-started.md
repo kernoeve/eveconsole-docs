@@ -25,6 +25,12 @@ Grab the latest build from the project's [Releases page](https://github.com/kern
 
 Both are the same app and **both keep themselves up to date automatically** (see below), so which you choose is a matter of preference — the installer if you'd like it integrated into Windows, the portable ZIP if you'd rather keep everything in a single folder you can move or delete.
 
+From 0.9.20 the Windows builds are code-signed. Windows may still show **Windows protected your PC** for a new release until enough people have downloaded it: click **More info**, then **Run anyway**.
+
+!!! tip "Checking a download"
+
+    From 0.9.20, every file of a release carries a signed record of which build made it. With the [GitHub CLI](https://cli.github.com/), `gh attestation verify EveConsole-win-Setup.exe --repo kernoeve/EveConsole` confirms that a download is the one that was published. It works for the Linux and macOS files too.
+
 ### Linux
 
 - **[AppImage — `EveConsole.AppImage`](https://github.com/kernoeve/EveConsole/releases/latest/download/EveConsole.AppImage)** — a single self-contained file. Mark it executable (`chmod +x EveConsole.AppImage`) and run it. Like the Windows builds, the AppImage **keeps itself up to date automatically**.

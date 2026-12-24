@@ -110,6 +110,27 @@ an [industry park](industry-parks.md). Prices and build costs are (re)calculated
 market data refreshes while the app is running, so give it a refresh cycle after
 first setup.
 
+## An item's value or my Net Worth changed after updating to 0.9.20
+
+Three things changed on purpose. An item seen on fewer than three contracts in 30 days is
+no longer valued at them; Net Worth counts an item you can build at no more than its build
+cost plus 50 %; and corporation orders no longer count on the character who placed them as
+well. The first two can be changed or turned off under **Settings ▸ Market**. See
+[Contract prices](configuring-markets.md#contract-prices) and [Net
+Worth](tools/net-worth.md#notes).
+
+## EVE Console closes by itself or draws wrongly on Windows
+
+Try another way of drawing: under **Settings ▸ Other ▸ Appearance ▸ Graphics**, pick
+**Basic (redirection surface)** and click **Restart now**. The line beneath says which
+one is in use. The setting is for this PC only, and one that can't start here falls back
+to the next, so it can't stop the app from opening. Leave it on **Automatic
+(recommended)** if you have no trouble.
+
+There have been rare crashes in the part of Windows that Automatic uses, and we don't yet
+know whether another mode avoids them. If it happens to you, please [tell us](https://github.com/kernoeve/EveConsole/issues),
+with the version and whether changing this helped.
+
 ## Is this affiliated with CCP?
 
 No. EVE Console is a third-party tool and is not affiliated with or endorsed by
